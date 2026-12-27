@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#090612" name="theme-color"/>
+<title>INSTAR — Access</title>
+<link href="css/favicon.png" rel="icon" type="image/png"/>
+<link href="css/tokens.css" rel="stylesheet"/>
+<link href="css/portal.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- LOGIN VIEW -->
+<div class="login-view" id="loginView">
+<div class="login-topbar">
+<div aria-label="Language" class="seg-control" role="group">
+<button class="seg-btn is-active" data-lang="th" type="button">TH</button>
+<button class="seg-btn" data-lang="en" type="button">EN</button>
+</div>
+</div>
+<main class="login-stage">
+<div class="login-logo-wrap">
+<img alt="INSTAR" class="login-logo" height="114" src="images/instar-logo.png" width="268"/>
+</div>
+<section aria-label="INSTAR Login" class="login-card">
+<form autocomplete="off" class="login-form" id="loginForm">
+<div class="field">
+<label class="field-label" data-i18n="accessKey" for="licenseKeyInput">คีย์ใช้งาน</label>
+<div class="input-wrap" id="loginInputWrap">
+<input autocapitalize="characters" autocomplete="off" class="input mono" id="licenseKeyInput" name="key" placeholder="INSTAR-XXXX-XXXX-XXXX" required="" type="text"/>
+<button aria-label="Paste key" class="input-action-btn" id="pasteKeyBtn" type="button">
+<span data-i18n="paste">วาง</span>
+</button>
+</div>
+</div>
+<button class="btn btn-primary btn-lg btn-block" id="loginSubmitBtn" type="submit">
+<span data-i18n="unlock" id="loginSubmitText">ปลดล็อก</span>
+</button>
+<div class="inline-alert is-danger hidden" id="loginErrorBox" role="alert">
+<div class="inline-alert-main">
+<span id="loginErrorText"></span>
+</div>
+</div>
+</form>
+</section>
+<p class="login-foot">INSTAR Access</p>
+</main>
+</div>
+
+<!-- PORTAL SHELL (DASHBOARD) -->
+<div class="portal-shell hidden" id="dashboardView">
+<aside aria-label="Main Navigation" class="portal-nav">
+<div class="nav-brand">
+<img alt="INSTAR" class="nav-brand-mark" height="34" src="images/instar-mark.png" width="34"/>
+<span class="nav-brand-name">INSTAR</span>
+</div>
+<nav class="nav-items">
+<button class="nav-item is-active" data-tab="home" type="button">
+<span data-i18n="navHome">หน้าแรก</span>
+</button>
+</nav>
+<div class="nav-footer">
+<button class="btn btn-sm btn-danger-soft btn-block" id="logoutBtn" type="button">
+<span data-i18n="logout">ออก</span>
+</button>
+</div>
+</aside>
+<div class="portal-workspace">
+<main class="portal-main">
+<h2>ยินดีต้อนรับเข้าสู่ระบบ INSTAR Console</h2>
+<p>ระบบเชื่อมต่อกับ Key Gen ของคุณเรียบร้อยแล้ว</p>
+</main>
+</div>
+</div>
+
+<div aria-live="polite" class="toast-stack" id="toastContainer"></div>
+<script defer="" src="js/portal.js"></script>
+</body>
+</html>
