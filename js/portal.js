@@ -89,12 +89,13 @@
     if (txt) txt.textContent = t("unlocking");
 
     try {
-      const targetUrl = `${CUSTOM_KEY_API_URL}?key=${encodeURIComponent(clean)}`;
+      const targetUrl = CUSTOM_KEY_API_URL;
       console.log("[+] Verifying key on Vercel:", targetUrl);
 
       const res = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: clean }),
       });
       
       const data = await res.json().catch(() => ({}));
