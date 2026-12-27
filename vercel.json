@@ -5,11 +5,5 @@
       "source": "/api/verify",
       "destination": "https://gen-keys-dekking-8ujo.vercel.app/client/verify/3"
     }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/instar/$1"
-    }
   ]
 }
