@@ -4,9 +4,21 @@
 
   const SESSION_KEY = "instar_user_token_v1";
   const LANG_KEY = "instar_ui_lang_v1";
+  const HWID_KEY = "instar_web_device_hwid_v1";
   
   // เมื่อ Deploy ขึ้น Vercel แล้ว เส้นทางนี้จะวิ่งผ่าน vercel.json rewrites ไปยัง API ของคุณทันทีโดยไร้ปัญหา CORS
   const CUSTOM_KEY_API_URL = "/api/verify";
+
+  // สร้าง/จำรหัสประจำเครื่อง (HWID) ไว้ใน localStorage ให้คงที่ทุกครั้งที่เข้าเว็บจากเครื่องเดิม
+  function getWebDeviceHwid() {
+    let existing = "";
+    try { existing = String(localStorage.getItem(HWID_KEY) || "").trim(); } catch (_) {}
+    if (!existing) {
+      existing = "web_" + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      try { localStorage.setItem(HWID_KEY, existing); } catch (_) {}
+    }
+    return existing;
+  }
 
   const I18N = {
     th: {
@@ -95,7 +107,7 @@
       const res = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: clean }),
+        body: JSON.stringify({ key: clean, hwid: getWebDeviceHwid() }),
       });
       
       const data = await res.json().catch(() => ({}));
