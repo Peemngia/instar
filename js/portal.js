@@ -6,7 +6,7 @@
   const LANG_KEY = "instar_ui_lang_v1";
   
   // เมื่อ Deploy ขึ้น Vercel แล้ว เส้นทางนี้จะวิ่งผ่าน vercel.json rewrites ไปยัง API ของคุณทันทีโดยไร้ปัญหา CORS
-  const CUSTOM_KEY_API_URL = "/api/verify";
+  const CUSTOM_KEY_API_URL = "https://gen-keys-dekking-8ujo.vercel.app/client/verify/3";
 
   const I18N = {
     th: {
