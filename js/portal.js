@@ -93,7 +93,7 @@
       console.log("[+] Verifying key on Vercel:", targetUrl);
 
       const res = await fetch(targetUrl, {
-        method: "GET",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
       });
       
